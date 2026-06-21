@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ggbet · 说明与入口页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f6f9;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+
+        /* 深色头图 */
+        .hero {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 70%, #1e3a5f 100%);
+            color: #e2e8f0;
+            padding: 4rem 1.5rem 3.5rem;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #facc15, #fbbf24);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0.5rem auto 0;
+            font-size: 1.15rem;
+            color: #94a3b8;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            margin-top: 1.25rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid #334155;
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            letter-spacing: 0.3px;
+        }
+
+        /* 主体容器 目录感布局 */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        /* 卡片样式 浅色正文区 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.75rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e9edf2;
+            transition: box-shadow 0.2s ease, transform 0.15s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 24px rgba(0, 20, 40, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .card h2 i {
+            font-style: normal;
+            background: #eef2f6;
+            padding: 0 0.4rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .card p {
+            margin-bottom: 0.6rem;
+            color: #334155;
+        }
+
+        .card a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #bfd4fe;
+            transition: color 0.15s, border-color 0.15s;
+        }
+
+        .card a:hover {
+            color: #1e40af;
+            border-bottom-color: #1e40af;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            padding: 0.2rem 0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .card ul li::before {
+            content: "·";
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .info-block {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.75rem 2rem;
+            border: 1px solid #e9edf2;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .info-block h2 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-block h2 span {
+            background: #dbeafe;
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            color: #1e3a8a;
+        }
+
+        .info-block p {
+            margin-bottom: 0.75rem;
+            color: #1e293b;
+        }
+
+        .info-block a {
+            color: #2563eb;
+            text-decoration: none;
+            border-bottom: 1px dotted #bfd4fe;
+            font-weight: 500;
+        }
+
+        .info-block a:hover {
+            color: #1e40af;
+            border-bottom-color: #1e40af;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.15rem;
+        }
+
+        .faq-item p {
+            margin: 0 0 0.2rem;
+            color: #334155;
+        }
+
+        .tagline {
+            background: #f8fafc;
+            border-left: 4px solid #facc15;
+            padding: 1.2rem 1.8rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        .tagline a {
+            color: #2563eb;
+            border-bottom: 1px solid #bfd4fe;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .tagline a:hover {
+            color: #1e40af;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .container {
+                padding: 1.5rem 1rem 3rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .info-block {
+                padding: 1.25rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <h1>ggbet · 稳定入口说明</h1>
+        <p>一份整理好的知识库式页面，定位清晰、结构可循，方便你快速了解平台属性与使用背景。</p>
+        <span class="badge">索引页 · 目录感布局</span>
+    </header>
+
+    <!-- 主体：目录感卡片 + 说明区 + 提示区 + 相关信息 -->
+    <main class="container">
+
+        <!-- 第一行卡片：知识库式目录块 -->
+        <div class="card-grid">
+            <div class="card">
+                <h2>平台定位 <i>01</i></h2>
+                <p><a href="https://zho-ggbet.com">ggbet</a> 是一个综合型数字娱乐平台，主要面向策略与竞技类用户群体。页面内容以信息说明和功能引导为主，便于新访客快速建立认知。</p>
+                <ul>
+                    <li>竞技项目与赛事覆盖</li>
+                    <li>账号体系与基础功能</li>
+                    <li>界面语言及地区适配</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>核心特点 <i>02</i></h2>
+                <p>强调操作流畅度与实时反馈，多数模块采用轻量化交互。平台持续更新赛事数据与用户权益说明，提供相对透明的规则文档。</p>
+                <ul>
+                    <li>实时数据面板</li>
+                    <li>多终端响应适配</li>
+                    <li>社区反馈与历史记录</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>使用场景 <i>03</i></h2>
+                <p>适合日常查看赛程、分析统计与个人记录管理。不论在桌面端还是移动端，均可获得一致的操作体验。</p>
+                <ul>
+                    <li>赛前信息浏览</li>
+                    <li>赛后数据复盘</li>
+                    <li>账户设置与偏好管理</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 说明区：着重介绍稳定入口与页面结构 -->
+        <div class="info-block">
+            <h2>📌 说明区 · 关于当前入口</h2>
+            <p>本页面作为 <a href="https://zho-ggbet.com">ggbet</a> 的知识库式索引，不对平台功能做夸张承诺，只提供客观说明与结构引导。下列信息有助于理解页面设计逻辑：</p>
+            <ul style="list-style: none; padding-left: 0; margin-top: 0.75rem;">
+                <li style="padding: 0.25rem 0;">→ 所有链接指向统一根源地址，不含跳转中间页。</li>
+                <li style="padding: 0.25rem 0;">→ 卡片区块按“定位‑特点‑场景”分层，便于按需查阅。</li>
+                <li style="padding: 0.25rem 0;">→ 提示区与 FAQ 摘要提供常见疑问的简洁答复。</li>
+            </ul>
+            <div class="tagline">
+                💡 如需直接访问主站，可点击句子中的 <a href="https://zho-ggbet.com">ggbet</a> 链接。此入口长期稳定，建议添加书签。
+            </div>
+        </div>
+
+        <!-- 提示区 + 相关信息 两栏布局（用Grid） -->
+        <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="info-block" style="margin:0;">
+                <h2>🛎️ 提示区</h2>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="padding: 0.4rem 0; border-bottom: 1px solid #f1f5f9;">• 首次访问建议浏览“平台定位”卡片，获取整体印象。</li>
+                    <li style="padding: 0.4rem 0; border-bottom: 1px solid #f1f5f9;">• 若页面加载异常，可尝试刷新或更换网络环境。</li>
+                    <li style="padding: 0.4rem 0; border-bottom: 1px solid #f1f5f9;">• 平台规则与文档以官网公告为准，本页仅为摘要索引。</li>
+                    <li style="padding: 0.4rem 0;">• 如需反馈，可参阅平台内帮助渠道或客服说明。</li>
+                </ul>
+            </div>
+            <div class="info-block" style="margin:0;">
+                <h2>📋 相关信息 <span>FAQ 摘要</span></h2>
+                <div class="faq-item">
+                    <strong>Q：ggbet 是否支持中文界面？</strong>
+                    <p>平台提供中文语言选项，可在账户设置中切换。具体语言包覆盖范围以实际页面为准。</p>
+                </div>
+                <div class="faq-item">
+                    <strong>Q：如何确认页面是否官方？</strong>
+                    <p>直接使用 <a href="https://zho-ggbet.com">ggbet</a> 根域名即可。注意核对浏览器地址栏，避免相似域名。</p>
+                </div>
+                <div class="faq-item">
+                    <strong>Q：是否需要注册才能浏览？</strong>
+                    <p>部分内容无需登录即可查阅；涉及个人记录或高级功能时，会提示注册或登录。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部安静说明行（无链接，仅补充） -->
+        <div style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 1.8rem;">
+            本页为知识库式入口说明 · 所有描述均基于公开信息整理 · 更新于近期
+        </div>
+
+    </main>
+
+</body>
+</html>
