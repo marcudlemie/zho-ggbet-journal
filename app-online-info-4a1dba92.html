@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 · 资料索引与信息卡片</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f9f6f0;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Times New Roman", serif;
+      color: #3e3a35;
+      line-height: 1.7;
+      padding: 2rem 1.2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: #eae5db;
+      border-radius: 20px;
+      padding: 2.8rem 2rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #3b3530;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero .sub {
+      font-size: 0.95rem;
+      color: #7a6f63;
+      border-top: 1px solid #cfc6b8;
+      display: inline-block;
+      padding-top: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .intro-block {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      padding: 1.8rem 2rem;
+      border-radius: 16px;
+      margin-bottom: 2.4rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border-left: 4px solid #b3a491;
+    }
+
+    .intro-block p {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.6rem;
+      margin: 2.4rem 0;
+    }
+
+    .card {
+      background: #f4f0e9;
+      border-radius: 18px;
+      padding: 1.8rem 1.4rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: background 0.15s, transform 0.1s;
+      border: 1px solid #e3dbcf;
+    }
+
+    .card:hover {
+      background: #efe9de;
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 400;
+      border-bottom: 1px dashed #c9beae;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      color: #4d443b;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #5f5549;
+    }
+
+    .quote-box {
+      background: #eee8df;
+      padding: 1.4rem 2rem;
+      border-radius: 30px 12px 30px 12px;
+      margin: 2.2rem 0;
+      font-style: normal;
+      border-left: 6px solid #b6a187;
+      box-shadow: inset 0 0 0 1px #f5efe6;
+    }
+
+    .quote-box p {
+      font-size: 1rem;
+      color: #4d453c;
+    }
+
+    .faq-summary {
+      background: #faf7f2;
+      padding: 1.6rem 2rem;
+      border-radius: 20px;
+      margin: 2.4rem 0;
+      border: 1px solid #e2d9cc;
+    }
+
+    .faq-summary details {
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid #e6ddd0;
+      padding-bottom: 0.6rem;
+    }
+
+    .faq-summary summary {
+      font-weight: 500;
+      cursor: pointer;
+      color: #574d41;
+      font-size: 1rem;
+      padding: 0.3rem 0;
+    }
+
+    .faq-summary summary::marker {
+      color: #9b8d7b;
+    }
+
+    .faq-summary p {
+      margin-top: 0.5rem;
+      padding-left: 1.8rem;
+      color: #5f5548;
+    }
+
+    .natural-link {
+      background: #eae3d8;
+      padding: 1.2rem 2rem;
+      border-radius: 40px 12px 40px 12px;
+      margin: 2rem 0 1.6rem;
+      font-size: 1.05rem;
+      text-align: center;
+      border: 1px solid #d6ccbb;
+    }
+
+    .natural-link a {
+      color: #4f4237;
+      text-decoration: none;
+      border-bottom: 1px solid #b3a189;
+      font-weight: 500;
+      transition: border-color 0.1s;
+    }
+
+    .natural-link a:hover {
+      border-bottom: 2px solid #7d6b56;
+    }
+
+    .footnote {
+      font-size: 0.85rem;
+      color: #9b9083;
+      text-align: center;
+      margin-top: 3.2rem;
+      border-top: 1px solid #e2d9cd;
+      padding-top: 1.6rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1.2rem 0.9rem;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .hero {
+        padding: 2rem 1.2rem;
+      }
+
+      .intro-block {
+        padding: 1.4rem 1.2rem;
+      }
+
+      .card-grid {
+        gap: 1rem;
+      }
+
+      .card {
+        padding: 1.4rem 1rem;
+      }
+
+      .quote-box {
+        padding: 1.2rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>爱游戏</h1>
+    <div class="sub">资料整理 · 信息卡片 · 索引笔记</div>
+  </div>
+
+  <section class="intro-block">
+    <p>从资料整理的角度看，一个平台的价值往往体现在它能被怎样检索、归类、以及被谁使用。<strong>爱游戏</strong>并不是一个新概念，但在信息碎片化的当下，需要一份平实的索引，把散落的功能和场景收拢成可翻阅的卡片。</p>
+    <p>以下内容基于公开信息与常见使用场景整理，仅作参考与浏览。</p>
+  </section>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>📋 主视觉 · 信息浏览</h3>
+      <p>页面以内容展示为主，布局偏向简洁，便于快速浏览游戏列表与相关动态。适合日常翻阅、查找感兴趣的主题。</p>
+    </div>
+    <div class="card">
+      <h3>🧩 用途卡片 · 轻互动</h3>
+      <p>平台提供基础互动入口，用户可根据兴趣进行浏览或标记。卡片式呈现降低了信息密度，适合放松状态下的内容消费。</p>
+    </div>
+    <div class="card">
+      <h3>👥 适合人群 · 泛玩家</h3>
+      <p>无论是偶尔打发时间的轻度使用者，还是喜欢整理游戏资讯的爱好者，都能在当中找到适合自己的内容节奏。</p>
+    </div>
+    <div class="card">
+      <h3>🔗 自然链接段落</h3>
+      <p>页面内信息多通过文字自然串联，不依赖弹窗或强引导，适合保持阅读连续性的使用者。</p>
+    </div>
+  </div>
+
+  <div class="quote-box">
+    <p>“资料整理的意义之一，是让后来者不必从头开始梳理框架。一份安静的索引，有时候比热闹的首页更有用。”<br><span style="display:block; text-align:right; font-size:0.85rem; color:#7d7164; margin-top:0.4rem;">—— 摘自笔记</span></p>
+  </div>
+
+  <div class="faq-summary">
+    <details>
+      <summary>爱游戏主要面向哪些使用者？</summary>
+      <p>根据界面结构与内容分布，更适合不希望被过度打扰、想自行浏览与筛选信息的用户。不限定年龄层，但整体风格偏向安静与有序。</p>
+    </details>
+    <details>
+      <summary>内容更新频率如何？</summary>
+      <p>暂未找到明确的更新说明。从页面结构来看，内容变动可能以阶段性的方式呈现，适合隔段时间回来翻阅。</p>
+    </details>
+    <details>
+      <summary>是否需要注册或登录？</summary>
+      <p>部分互动功能可能需要基础账号，但浏览层面基本无障碍。建议直接访问站点查看当前情况。</p>
+    </details>
+  </div>
+
+  <div class="natural-link">
+    如果你对这个信息索引感兴趣，可以打开 <a href="https://app-online-igame.com">爱游戏</a> 并自行浏览其中的结构与内容。页面本身即是资料的容器。
+  </div>
+
+  <div class="footnote">
+    <span>本页为资料整理型介绍，内容基于公开信息与常见用法，不构成使用建议。</span><br>
+    <span style="opacity:0.6;">索引编号 · 2025-04</span>
+  </div>
+
+</body>
+</html>
